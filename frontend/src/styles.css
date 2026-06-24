@@ -229,7 +229,7 @@ input:focus-visible {
 }
 
 .dashboard-hero {
-  min-height: 100vh;
+  min-height: auto;
   display: grid;
   align-content: center;
 }
@@ -387,6 +387,141 @@ input:focus-visible {
   }
 }
 
+/* ── Microsoft Certifications 2026 ───────────────────────── */
+
+.cert-catalog-shell {
+  display: block;
+}
+
+.cert-section-header {
+  margin-bottom: 2rem;
+}
+
+.cert-section-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--ink);
+}
+
+.cert-section-subtitle {
+  margin-top: 0.5rem;
+  color: #505a63;
+  font-size: 1.05rem;
+  max-width: 64ch;
+}
+
+.cert-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 20px;
+  padding: 1.75rem;
+  border: 1px solid var(--hairline-light);
+  background: var(--canvas-light);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.cert-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.2rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cert-card-fundamentals .cert-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.cert-card-associate .cert-badge {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.cert-card-expert .cert-badge {
+  background: #faf5ff;
+  color: #6b21a8;
+}
+
+.cert-card-specialty .cert-badge {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.cert-card-expert {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--canvas-light);
+}
+
+.cert-card-expert .cert-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--canvas-light);
+}
+
+.cert-card-expert .cert-description {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cert-card-expert .cert-link-hint {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cert-code {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a9099;
+}
+
+.cert-card-expert .cert-code {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cert-name {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.cert-description {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #505a63;
+  line-height: 1.55;
+}
+
+.cert-link-hint {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+@media (max-width: 1024px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-shell {
     grid-template-columns: 1fr;
@@ -432,5 +567,13 @@ input:focus-visible {
     left: 1rem;
     bottom: 5rem;
     max-width: calc(100vw - 2rem);
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-section-header {
+    grid-column: 1;
   }
 }

@@ -11,6 +11,97 @@ interface ToastState {
   type: ToastType;
 }
 
+interface Certification {
+  code: string;
+  name: string;
+  level: "Fundamentals" | "Associate" | "Expert" | "Specialty";
+  description: string;
+  url: string;
+  updatedYear: number;
+}
+
+const MS_CERTIFICATIONS_2026: Certification[] = [
+  {
+    code: "AZ-900",
+    name: "Azure Fundamentals",
+    level: "Fundamentals",
+    description:
+      "Validate foundational knowledge of cloud concepts, core Azure services, and Azure management and governance features. Updated January 2026.",
+    url: "https://learn.microsoft.com/credentials/certifications/azure-fundamentals/",
+    updatedYear: 2026,
+  },
+  {
+    code: "AI-900",
+    name: "Azure AI Fundamentals",
+    level: "Fundamentals",
+    description:
+      "Demonstrate knowledge of machine learning, AI concepts, and Microsoft Azure AI services. Updated April 2026 with new AI-901 exam option.",
+    url: "https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/",
+    updatedYear: 2026,
+  },
+  {
+    code: "SC-900",
+    name: "Security, Compliance, and Identity Fundamentals",
+    level: "Fundamentals",
+    description:
+      "Prove foundational knowledge of security, compliance, and identity concepts across Microsoft cloud-based solutions.",
+    url: "https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/",
+    updatedYear: 2026,
+  },
+  {
+    code: "DP-900",
+    name: "Azure Data Fundamentals",
+    level: "Fundamentals",
+    description:
+      "Demonstrate foundational knowledge of core data concepts and how to implement them using Microsoft Azure data services.",
+    url: "https://learn.microsoft.com/credentials/certifications/azure-data-fundamentals/",
+    updatedYear: 2026,
+  },
+  {
+    code: "AZ-104",
+    name: "Azure Administrator Associate",
+    level: "Associate",
+    description:
+      "Validate skills to configure, manage, secure, and administer key Azure functions including virtual networks, storage, compute, and identity. Updated April 2026.",
+    url: "https://learn.microsoft.com/credentials/certifications/azure-administrator/",
+    updatedYear: 2026,
+  },
+  {
+    code: "AZ-204",
+    name: "Azure Developer Associate",
+    level: "Associate",
+    description:
+      "Prove ability to design, build, test, and maintain cloud applications and services on Microsoft Azure.",
+    url: "https://learn.microsoft.com/credentials/certifications/azure-developer/",
+    updatedYear: 2026,
+  },
+  {
+    code: "AI-102",
+    name: "Azure AI Engineer Associate",
+    level: "Associate",
+    description:
+      "Demonstrate expertise in building, managing, and deploying AI solutions using Azure AI services including NLP, computer vision, and conversational AI.",
+    url: "https://learn.microsoft.com/credentials/certifications/azure-ai-engineer/",
+    updatedYear: 2026,
+  },
+  {
+    code: "AZ-305",
+    name: "Azure Solutions Architect Expert",
+    level: "Expert",
+    description:
+      "Validate advanced skills in designing cloud and hybrid solutions on Azure, covering infrastructure, apps, and data across compute, network, storage, and security.",
+    url: "https://learn.microsoft.com/credentials/certifications/azure-solutions-architect/",
+    updatedYear: 2026,
+  },
+];
+
+const LEVEL_CLASS: Record<Certification["level"], string> = {
+  Fundamentals: "cert-card-fundamentals",
+  Associate: "cert-card-associate",
+  Expert: "cert-card-expert",
+  Specialty: "cert-card-specialty",
+};
+
 export function DashboardPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -84,6 +175,35 @@ export function DashboardPage() {
               </p>
             </div>
           </section>
+        </div>
+      </section>
+
+      <section className="catalog-band" aria-label="Microsoft Certifications 2026">
+        <div className="catalog-shell cert-catalog-shell">
+          <div className="cert-section-header">
+            <h2 className="cert-section-title">Microsoft Certifications 2026</h2>
+            <p className="cert-section-subtitle">
+              Explore the latest Microsoft certifications to advance your cloud and AI career.
+            </p>
+          </div>
+          <div className="cert-grid">
+            {MS_CERTIFICATIONS_2026.map((cert) => (
+              <a
+                key={cert.code}
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`cert-card ${LEVEL_CLASS[cert.level]}`}
+                aria-label={`${cert.name} – ${cert.level}`}
+              >
+                <span className="cert-badge">{cert.level}</span>
+                <p className="cert-code">{cert.code}</p>
+                <h3 className="cert-name">{cert.name}</h3>
+                <p className="cert-description">{cert.description}</p>
+                <span className="cert-link-hint">View certification →</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
