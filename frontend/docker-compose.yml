@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vite-react-frontend
+    environment:
+      VITE_API_BASE_URL: http://host.docker.internal:8000
+    ports:
+      - "4173:4173"
+    restart: unless-stopped
